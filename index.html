@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DS Auto Spray | Custom Automotive Painting | Muizenberg, Cape Town</title>
+  <meta name="description" content="Premium custom automotive spray painting in Cape Town. Full resprays, custom work, rim & caliper painting. Est. 2015.">
+
+  <!-- Fonts: Anton (heavy display), Permanent Marker (handwritten), Space Grotesk (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0a0a0a;
+      --green-dark: #1B4D2E;
+      --green-light: #2A6B40;
+      --text: #F5F0E8;
+      --text-muted: rgba(245, 240, 232, 0.5);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 300;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    .font-display {
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.9;
+    }
+
+    .font-marker {
+      font-family: 'Permanent Marker', cursive;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, transparent 0%, var(--bg) 100%),
+        url('IMG_0083.JPG') center/cover;
+      z-index: 0;
+      filter: brightness(0.6) saturate(1.1);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    .hero-title {
+      font-size: clamp(4rem, 18vw, 14rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title .dirty {
+      display: block;
+      -webkit-text-stroke: 3px var(--text);
+      color: transparent;
+    }
+
+    .hero-title .south {
+      display: block;
+      color: var(--text);
+      margin-top: -0.15em;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-meta span::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--green-light);
+    }
+
+    /* Ticker */
+    .ticker {
+      background: var(--green-dark);
+      padding: 1rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: flex;
+      animation: ticker 30s linear infinite;
+    }
+
+    .ticker-content {
+      display: flex;
+      align-items: center;
+      padding-right: 2rem;
+    }
+
+    .ticker-item {
+      padding: 0 1.5rem;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .ticker-star {
+      color: var(--text);
+      font-size: 0.6em;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Gallery */
+    .gallery {
+      padding: 6rem 2rem;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .gallery-title {
+      font-size: clamp(2.5rem, 8vw, 6rem);
+    }
+
+    .gallery-label {
+      color: var(--green-light);
+      font-size: 0.9rem;
+      transform: rotate(-5deg);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: minmax(200px, auto);
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.8) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .gallery-item:hover canvas {
+      opacity: 1;
+    }
+
+    .gallery-item:hover img {
+      opacity: 0;
+    }
+
+    /* Asymmetric grid positions */
+    .gallery-item:nth-child(1) { grid-column: 1 / 8; grid-row: 1 / 3; }
+    .gallery-item:nth-child(2) { grid-column: 8 / 13; grid-row: 1 / 2; }
+    .gallery-item:nth-child(3) { grid-column: 8 / 10; grid-row: 2 / 3; }
+    .gallery-item:nth-child(4) { grid-column: 10 / 13; grid-row: 2 / 4; }
+    .gallery-item:nth-child(5) { grid-column: 1 / 5; grid-row: 3 / 4; }
+    .gallery-item:nth-child(6) { grid-column: 5 / 10; grid-row: 3 / 4; }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 200px;
+      }
+      .gallery-item:nth-child(1) { grid-column: 1 / 3; grid-row: auto; }
+      .gallery-item:nth-child(2),
+      .gallery-item:nth-child(3),
+      .gallery-item:nth-child(4),
+      .gallery-item:nth-child(5),
+      .gallery-item:nth-child(6) { grid-column: auto; grid-row: auto; }
+    }
+
+    /* Services */
+    .services {
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, var(--bg) 0%, rgba(27, 77, 46, 0.15) 100%);
+    }
+
+    .services-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services-header {
+      margin-bottom: 4rem;
+    }
+
+    .services-title {
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .services-subtitle {
+      color: var(--green-light);
+      font-size: 1rem;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+
+    .services-list {
+      list-style: none;
+    }
+
+    .service-item {
+      border-top: 1px solid rgba(245, 240, 232, 0.1);
+      padding: 2rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+
+    .service-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .service-name {
+      font-size: clamp(1.5rem, 5vw, 3rem);
+      flex: 1;
+    }
+
+    .service-note {
+      color: var(--green-light);
+      font-size: 0.9rem;
+      max-width: 200px;
+      text-align: right;
+    }
+
+    /* Quote */
+    .quote {
+      padding: 8rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .quote-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .quote-mark {
+      font-size: 8rem;
+      color: var(--green-dark);
+      line-height: 0;
+      display: block;
+      margin-bottom: -2rem;
+    }
+
+    .quote-text {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      line-height: 1.4;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .quote-attr {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* Contact */
+    .contact {
+      padding: 6rem 2rem;
+      background: var(--green-dark);
+    }
+
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+    }
+
+    @media (max-width: 768px) {
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .contact-title {
+      font-size: clamp(3rem, 10vw, 8rem);
+      margin-bottom: 1rem;
+    }
+
+    .contact-tagline {
+      font-size: 1.1rem;
+      color: rgba(245, 240, 232, 0.7);
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-phone {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      text-decoration: none;
+      color: var(--text);
+      transition: color 0.3s ease;
+    }
+
+    .contact-phone:hover {
+      color: rgba(245, 240, 232, 0.7);
+    }
+
+    .contact-email {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+    .contact-email:hover {
+      color: var(--text);
+    }
+
+    .contact-location {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .contact-cta {
+      display: inline-block;
+      background: var(--text);
+      color: var(--green-dark);
+      padding: 1.25rem 3rem;
+      text-decoration: none;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+
+    .contact-cta:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* Scroll Progress */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--green-light);
+      z-index: 100;
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track {
+        animation: none;
+      }
+      .service-item {
+        opacity: 1;
+        transform: none;
+      }
+      .gallery-item img,
+      .gallery-item canvas {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1 class="hero-title font-display">
+        <span class="dirty">Dirty</span>
+        <span class="south">South</span>
+      </h1>
+      <p class="hero-tagline font-marker">Your ride, our canvas.</p>
+      <div class="hero-meta">
+        <span>Muizenberg</span>
+        <span>Cape Town</span>
+        <span>Est. 2015</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <div class="ticker-content font-marker">
+        <span class="ticker-item">Full Resprays <span class="ticker-star">★</span></span>
+        <span class="ticker-item">Custom Spray Work <span class="ticker-star">★</span></span>
+        <span class="ticker-item">Rim & Caliper Resprays <span class="ticker-star">★</span></span>
+        <span class="ticker-item">Minor Collision Repair <span class="ticker-star">★</span></span>
+        <span class="ticker-item">Detailing & Decontamination <span class="ticker-star">★</span></span>
+        <span class="ticker-item">Bikes, Boats & Beyond <span class="ticker-star">★</span></span>
+      </div>
+      <div class="ticker-content font-marker" aria-hidden="true">
+        <span class="ticker-item">Full Resprays <span class="ticker-star">★</span></span>
+        <span class="ticker-item">Custom Spray Work <span class="ticker-star">★</span></span>
+        <span class="ticker-item">Rim & Caliper Resprays <span class="ticker-star">★</span></span>
+        <span class="ticker-item">Minor Collision Repair <span class="ticker-star">★</span></span>
+        <span class="ticker-item">Detailing & Decontamination <span class="ticker-star">★</span></span>
+        <span class="ticker-item">Bikes, Boats & Beyond <span class="ticker-star">★</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery -->
+  <section class="gallery" id="work">
+    <div class="gallery-header">
+      <h2 class="gallery-title font-display">The Work</h2>
+      <span class="gallery-label font-marker">fresh out the booth</span>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" data-distort>
+        <img src="IMG_0089.JPG" alt="Deep green BMW E30 stance build" loading="lazy">
+        <canvas></canvas>
+      </div>
+      <div class="gallery-item" data-distort>
+        <img src="IMG_0082.JPG" alt="Yellow Audi TT colour change" loading="lazy">
+        <canvas></canvas>
+      </div>
+      <div class="gallery-item" data-distort>
+        <img src="IMG_0084.JPG" alt="White VW Golf R blue calipers" loading="lazy">
+        <canvas></canvas>
+      </div>
+      <div class="gallery-item" data-distort>
+        <img src="IMG_0095.jpg" alt="Matte green Audi TT respray" loading="lazy">
+        <canvas></canvas>
+      </div>
+      <div class="gallery-item" data-distort>
+        <img src="IMG_0090.JPG" alt="Cream Jeep Wrangler respray" loading="lazy">
+        <canvas></canvas>
+      </div>
+      <div class="gallery-item" data-distort>
+        <img src="IMG_0093.jpg" alt="Custom purple metallic motorcycle tank" loading="lazy">
+        <canvas></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="services-inner">
+      <div class="services-header">
+        <h2 class="services-title font-display">Services</h2>
+        <span class="services-subtitle font-marker">what we do</span>
+      </div>
+      <ul class="services-list">
+        <li class="service-item">
+          <span class="service-name font-display">Full Resprays & Blowovers</span>
+          <span class="service-note font-marker">complete colour changes</span>
+        </li>
+        <li class="service-item">
+          <span class="service-name font-display">Custom Spray Work</span>
+          <span class="service-note font-marker">your vision, our hands</span>
+        </li>
+        <li class="service-item">
+          <span class="service-name font-display">Rim & Caliper Resprays</span>
+          <span class="service-note font-marker">details matter</span>
+        </li>
+        <li class="service-item">
+          <span class="service-name font-display">Minor Collision Repair</span>
+          <span class="service-note font-marker">like it never happened</span>
+        </li>
+        <li class="service-item">
+          <span class="service-name font-display">Detailing & Decontamination</span>
+          <span class="service-note font-marker">prep is everything</span>
+        </li>
+        <li class="service-item">
+          <span class="service-name font-display">Bikes, Boats & Beyond</span>
+          <span class="service-note font-marker">if it moves, we spray it</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="quote">
+    <div class="quote-inner">
+      <span class="quote-mark font-display">"</span>
+      <p class="quote-text">They transformed my car to look as if it just rolled off the showroom floor. Flawless respray. Reasonable pricing. Done on time.</p>
+      <span class="quote-attr">— Google Review</span>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div>
+        <h2 class="contact-title font-display">Let's Talk</h2>
+        <p class="contact-tagline font-marker">Your ride is waiting.</p>
+      </div>
+      <div class="contact-details">
+        <a href="tel:0726908620" class="contact-phone font-display">072 690 8620</a>
+        <a href="mailto:dsautospray@gmail.com" class="contact-email">dsautospray@gmail.com</a>
+        <span class="contact-location">Muizenberg, Cape Town</span>
+        <a href="mailto:dsautospray@gmail.com?subject=Quote Request" class="contact-cta">Get a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>DS Auto Spray &copy; 2015–2025. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Register GSAP plugins
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Scroll Progress Bar
+    const scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = scrollTop / docHeight;
+      scrollProgress.style.transform = `scaleX(${scrollPercent})`;
+    });
+
+    // Services reveal animation
+    const serviceItems = document.querySelectorAll('.service-item');
+    const observerOptions = {
+      threshold: 0.2,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 100);
+        }
+      });
+    }, observerOptions);
+
+    serviceItems.forEach(item => observer.observe(item));
+
+    // WebGL Image Distortion Effect
+    class ImageDistortion {
+      constructor(container) {
+        this.container = container;
+        this.canvas = container.querySelector('canvas');
+        this.img = container.querySelector('img');
+        this.gl = null;
+        this.program = null;
+        this.texture = null;
+        this.mouse = { x: 0.5, y: 0.5 };
+        this.targetMouse = { x: 0.5, y: 0.5 };
+        this.isHovering = false;
+        this.animationId = null;
+
+        this.init();
+      }
+
+      init() {
+        this.gl = this.canvas.getContext('webgl');
+        if (!this.gl) return;
+
+        this.resize();
+        this.createShaders();
+        this.createTexture();
+        this.bindEvents();
+      }
+
+      resize() {
+        const rect = this.container.getBoundingClientRect();
+        this.canvas.width = rect.width * window.devicePixelRatio;
+        this.canvas.height = rect.height * window.devicePixelRatio;
+        this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+      }
+
+      createShaders() {
+        const gl = this.gl;
+
+        const vsSource = `
+          attribute vec2 a_position;
+          attribute vec2 a_texCoord;
+          varying vec2 v_texCoord;
+          void main() {
+            gl_Position = vec4(a_position, 0.0, 1.0);
+            v_texCoord = a_texCoord;
+          }
+        `;
+
+        const fsSource = `
+          precision mediump float;
+          uniform sampler2D u_image;
+          uniform vec2 u_mouse;
+          uniform float u_time;
+          uniform float u_intensity;
+          varying vec2 v_texCoord;
+
+          void main() {
+            vec2 uv = v_texCoord;
+
+            // Distance from mouse
+            float dist = distance(uv, u_mouse);
+
+            // Ripple distortion
+            float wave = sin(dist * 20.0 - u_time * 3.0) * 0.5 + 0.5;
+            float strength = smoothstep(0.5, 0.0, dist) * u_intensity;
+
+            // Displacement direction
+            vec2 dir = normalize(uv - u_mouse);
+            vec2 displacement = dir * wave * strength * 0.08;
+
+            // RGB shift for wet paint effect
+            float r = texture2D(u_image, uv + displacement * 1.0).r;
+            float g = texture2D(u_image, uv + displacement * 0.5).g;
+            float b = texture2D(u_image, uv + displacement * 0.2).b;
+
+            gl_FragColor = vec4(r, g, b, 1.0);
+          }
+        `;
+
+        const vs = this.createShader(gl.VERTEX_SHADER, vsSource);
+        const fs = this.createShader(gl.FRAGMENT_SHADER, fsSource);
+
+        this.program = gl.createProgram();
+        gl.attachShader(this.program, vs);
+        gl.attachShader(this.program, fs);
+        gl.linkProgram(this.program);
+        gl.useProgram(this.program);
+
+        // Quad geometry
+        const positions = new Float32Array([
+          -1, -1, -1, 1, 1, -1,
+          1, -1, -1, 1, 1, 1
+        ]);
+        const texCoords = new Float32Array([
+          0, 1, 0, 0, 1, 1,
+          1, 1, 0, 0, 1, 0
+        ]);
+
+        const posBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+        const posLoc = gl.getAttribLocation(this.program, 'a_position');
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+        const texBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, texBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, texCoords, gl.STATIC_DRAW);
+        const texLoc = gl.getAttribLocation(this.program, 'a_texCoord');
+        gl.enableVertexAttribArray(texLoc);
+        gl.vertexAttribPointer(texLoc, 2, gl.FLOAT, false, 0, 0);
+
+        // Uniforms
+        this.uniforms = {
+          mouse: gl.getUniformLocation(this.program, 'u_mouse'),
+          time: gl.getUniformLocation(this.program, 'u_time'),
+          intensity: gl.getUniformLocation(this.program, 'u_intensity')
+        };
+      }
+
+      createShader(type, source) {
+        const gl = this.gl;
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        return shader;
+      }
+
+      createTexture() {
+        const gl = this.gl;
+        this.texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, this.texture);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+        const loadTexture = () => {
+          gl.bindTexture(gl.TEXTURE_2D, this.texture);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.img);
+        };
+
+        if (this.img.complete) {
+          loadTexture();
+        } else {
+          this.img.addEventListener('load', loadTexture);
+        }
+      }
+
+      bindEvents() {
+        this.container.addEventListener('mouseenter', () => {
+          this.isHovering = true;
+          this.startAnimation();
+        });
+
+        this.container.addEventListener('mouseleave', () => {
+          this.isHovering = false;
+        });
+
+        this.container.addEventListener('mousemove', (e) => {
+          const rect = this.container.getBoundingClientRect();
+          this.targetMouse.x = (e.clientX - rect.left) / rect.width;
+          this.targetMouse.y = 1.0 - (e.clientY - rect.top) / rect.height;
+        });
+
+        window.addEventListener('resize', () => this.resize());
+      }
+
+      startAnimation() {
+        const startTime = performance.now();
+        let intensity = 0;
+
+        const animate = () => {
+          if (!this.isHovering && intensity <= 0.01) {
+            return;
+          }
+
+          const gl = this.gl;
+          const time = (performance.now() - startTime) / 1000;
+
+          // Smooth mouse follow
+          this.mouse.x += (this.targetMouse.x - this.mouse.x) * 0.1;
+          this.mouse.y += (this.targetMouse.y - this.mouse.y) * 0.1;
+
+          // Intensity fade
+          const targetIntensity = this.isHovering ? 1.0 : 0.0;
+          intensity += (targetIntensity - intensity) * 0.08;
+
+          gl.uniform2f(this.uniforms.mouse, this.mouse.x, this.mouse.y);
+          gl.uniform1f(this.uniforms.time, time);
+          gl.uniform1f(this.uniforms.intensity, intensity);
+
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+          this.animationId = requestAnimationFrame(animate);
+        };
+
+        animate();
+      }
+    }
+
+    // Initialize distortion on all gallery items
+    document.querySelectorAll('[data-distort]').forEach(item => {
+      new ImageDistortion(item);
+    });
+
+    // Hero animation
+    gsap.from('.hero-title .dirty', {
+      y: 100,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out',
+      delay: 0.2
+    });
+
+    gsap.from('.hero-title .south', {
+      y: 100,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out',
+      delay: 0.4
+    });
+
+    gsap.from('.hero-tagline', {
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power2.out',
+      delay: 0.7
+    });
+
+    gsap.from('.hero-meta span', {
+      y: 20,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.1,
+      ease: 'power2.out',
+      delay: 0.9
+    });
+  </script>
+</body>
+</html>
